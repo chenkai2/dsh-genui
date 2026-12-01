@@ -147,7 +147,10 @@ describe('genui:fence section', () => {
 
   it('keeps fence modes within budget and supplies the bundled component reference when needed', async () => {
     for (const { fenceSection, limit } of [
-      { fenceSection: 'full' as const, limit: 1600 },
+      // 1634 measured after the "no bare {items:[…]} wrapper" rule landed; that
+      // rule answers a regression measured at 32/33 fences per turn in one long
+      // session, and the total stays far under the 3400 budget below.
+      { fenceSection: 'full' as const, limit: 1640 },
       { fenceSection: 'minimal' as const, limit: 300 },
       { fenceSection: false as const, limit: 0 },
     ]) {

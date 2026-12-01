@@ -175,7 +175,30 @@ export function fenceCorrectionText(failures: readonly FenceFailure[]): string {
   const marker = failures.map(failure => `${MARKER_PREFIX}${failure.fingerprint}]`).join(' ')
   const next = failures.some(failure => failure.detail.startsWith('error=unconsumed_content'))
     ? 'resend_corrected_fence_and_preserved_text' : 'resend_corrected_fence_only'
-  return `${marker}\n\n[genui-fence-repair]\nstatus=render_failed\nfences=${failures.length}\nnext=${next}\nrepeat_rendered_content=false\nreply_language=conversation\n\n${body}\n`
+  return `${marker}\n\n[genui-fence-repair]\nstatus=render_failed\nfences=${failures.length}\nnext=${next}\nrepeat_rendered_content=false\nreply_language=conversation\n\n${body}\n${shapeHint(failures)}`
+}
+
+/**
+ * Shape-only reminder for the "an item has no `type`" diagnosis.
+ *
+ * Models in a long, degenerate context keep copying their own earlier attempt
+ * and re-wrap blocks in a `{"items":[…]}` object without a `type`. A diagnosis
+ * alone did not stop that (a real session regressed from 0/62 to 32/33 fences
+ * per turn); an explicit, content-free template is the one thing such a context
+ * can copy without inventing content, so it is appended only for this failure.
+ *
+ * @param failures - fences the guard rejected in this reply.
+ * @returns the reminder block, or an empty string for other diagnoses.
+ */
+function shapeHint(failures: readonly FenceFailure[]): string {
+  const missingType = failures.some(failure => failure.detail.includes("missing string 'type'"))
+  if (!missingType) return ''
+  return [
+    'shape_note=每个 item MUST 是带 type 的对象；分组请显式写 type',
+    'shape={"items":[{"type":"col","items":[{"type":"callout","content":"…"}]}]}',
+    'shape_forbidden={"items":[{"items":[…]}]}',
+    '',
+  ].join('\n')
 }
 
 /**

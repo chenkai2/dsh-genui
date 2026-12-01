@@ -410,6 +410,21 @@ describe('the steered correction message', () => {
     })
   })
 
+  it('adds a content-free shape template only for a missing type', () => {
+    // A long, degenerate context kept copying its own earlier attempt and
+    // re-wrapped blocks in a bare {items:[…]}; the diagnosis alone did not stop
+    // it, so the correction carries an empty template the model can copy.
+    const wrapped = fenceCorrectionText(fenceFailures('```dsh-ui\n{"items":[{"items":[{"type":"callout","content":"x"}]}]}\n```'))
+    expect(wrapped).toContain('shape_note=')
+    expect(wrapped).toContain('shape={"items":[{"type":"col"')
+    expect(wrapped).toContain('shape_forbidden={"items":[{"items":')
+    // The template is content-free: it must not echo the rejected body.
+    expect(wrapped).not.toContain('"content":"x"')
+    // Other diagnoses stay as they were.
+    const unparseable = fenceCorrectionText(fenceFailures(reply(BROKEN)))
+    expect(unparseable).not.toContain('shape_note=')
+  })
+
   it('numbers each broken fence when a reply has several', () => {
     const failures = fenceFailures(reply(BROKEN, '{"items":[{"type":"table"}]}'))
     expect(failures).toHaveLength(2)
