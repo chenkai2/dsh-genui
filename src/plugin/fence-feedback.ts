@@ -149,7 +149,16 @@ function misplacedFenceFailures(text: string): FenceFailure[] {
 function fenceFailureDetail(fence: ExtractedFence): string | null {
   const resolution = resolveFence(fence.raw, { settled: true })
   if (resolution.unconsumedText !== undefined) {
-    return 'error=unconsumed_content\nrequired=close_fence_before_following_content\npreserve_unconsumed_content=true'
+    return [
+      'error=unconsumed_content',
+      'required=close_fence_before_following_content',
+      // Two shapes reach this branch: prose after the JSON, and an array/object
+      // that closed early so later elements sit outside the root. Naming the
+      // structural cause is what the model needs to act on; the prose case is
+      // already covered by `required=`.
+      'common_cause=container_closed_early',
+      'preserve_unconsumed_content=true',
+    ].join('\n')
   }
   if (resolution.spec !== null) return null
   // 缺少 Markdown 收尾不等于渲染失败；先复用 renderer 判断，避免把已显示的卡片重发（#288）。

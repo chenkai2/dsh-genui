@@ -431,7 +431,7 @@ export const ZH: Record<keyof typeof EN, string> = {
   'err.fieldValidation': 'GenUI 字段验证失败：{errors}',
   'err.unknownType': '不支持的组件：{type}。请修正组件类型后重新发送。',
   'err.chartValidation': 'chart 字段验证失败：{errors}',
-  'err.fenceTrailingContent': '⚠️ UI JSON 后还有未分离的内容，已保留全部原文。请在解释文字前结束围栏，并完整重发，勿省略内容。',
+  'err.fenceTrailingContent': '⚠️ UI JSON 后还有未分离的内容：已保留全部原文，但这条围栏不渲染。常见原因是数组/对象提前闭合，后面的元素被挤到 JSON 外面。请检查 `]` / `}` 的位置，把后续元素并回原来的数组后完整重发；若只是说明文字，请把它移到围栏外。',
   'err.fenceKeptAsCode': '⚠️ dsh-ui {diagnostic} —— 围栏保持为代码块；请修正后重发。',
   'err.fenceParse': '⚠️ dsh-ui fence JSON 解析失败 {diagnostic} —— 围栏保持为代码块；请让模型检查并修复 JSON 后重发。',
   'echart.failed': 'ECharts 渲染失败',

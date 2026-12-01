@@ -445,6 +445,9 @@ describe('installFenceFeedback wiring', () => {
     expect(h.steer).toHaveBeenCalledTimes(1)
     expect(JSON.stringify(h.steer.mock.calls)).toContain('resend_corrected_fence_and_preserved_text')
     expect(JSON.stringify(h.steer.mock.calls)).toContain('preserve_unconsumed_content=true')
+    // The structural cause (an array closed early, leaving later elements outside)
+    // is the actionable half of this diagnosis, so the correction names it.
+    expect(JSON.stringify(h.steer.mock.calls)).toContain('common_cause=container_closed_early')
   })
 
   it('keeps stream recovery active and disables same-turn steering when configured off', () => {

@@ -436,7 +436,7 @@ export const EN = {
   'err.fieldValidation': 'GenUI field validation failed: {errors}',
   'err.unknownType': 'Unsupported component: {type}. Correct the component type and resend.',
   'err.chartValidation': 'chart field validation failed: {errors}',
-  'err.fenceTrailingContent': '⚠️ Text follows the UI JSON inside this fence. The original is kept visible; close the fence before the explanation and resend without omitting any content.',
+  'err.fenceTrailingContent': '⚠️ Content follows the UI JSON inside this fence: the original stays visible, but this fence does not render. A common cause is an array or object closing early, leaving later elements outside the JSON. Check where the `]` / `}` sits, merge those elements back into their array and resend without omitting content; if it is prose, move it outside the fence.',
   'err.fenceKeptAsCode': '⚠️ dsh-ui {diagnostic} — the fence stays a code block; fix it and resend.',
   'err.fenceParse': '⚠️ dsh-ui fence JSON failed to parse {diagnostic} — the fence stays a code block; ask the model to fix the JSON and resend.',
   'echart.failed': 'ECharts failed to render',
